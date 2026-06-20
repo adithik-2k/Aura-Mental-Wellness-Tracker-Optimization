@@ -1,0 +1,19 @@
+{
+  "name": "mental-wellness-tracker",
+  "version": "1.0.0",
+  "description": "Aura: Generative AI-powered Student Mental Wellness Tracker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "jest --runInBand --detectOpenHandles"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}

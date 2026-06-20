@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura — Student Wellness Oasis & Exam Companion</title>
+  <!-- SEO & Accessibility -->
+  <meta name="description" content="Aura is a GenAI mental wellness companion designed for students preparing for high-stakes exams. Track mood, analyze triggers, chat with an empathetic companion, and sync your breathing.">
+  <meta name="theme-color" content="#12131c">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <!-- Floating background bubbles for relaxing feel-good vibes -->
+  <div class="bg-bubbles" aria-hidden="true">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+  <!-- Background Aura Glows -->
+  <div class="aura-glow glow-1"></div>
+  <div class="aura-glow glow-2"></div>
+  <div class="aura-glow glow-3"></div>
+
+  <!-- Accessibility Accessibility Panel -->
+  <div class="a11y-bar" role="complementary" aria-label="Accessibility settings">
+    <button id="toggle-contrast" title="Toggle High Contrast Mode"><i class="fa-solid fa-circle-half-stroke"></i> Contrast</button>
+    <button id="increase-font" title="Increase Text Size"><i class="fa-solid fa-font"></i> A+</button>
+    <button id="decrease-font" title="Decrease Text Size"><i class="fa-solid fa-font"></i> A-</button>
+  </div>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <header class="app-sidebar">
+      <div class="logo-area">
+        <div class="logo-icon"><i class="fa-solid fa-spa"></i></div>
+        <h1>AURA</h1>
+        <span class="logo-sub">Wellness Oasis</span>
+      </div>
+
+      <nav class="nav-menu" role="tablist" aria-label="Main Navigation">
+        <button class="nav-item active" id="tab-btn-dashboard" role="tab" aria-selected="true" aria-controls="panel-dashboard" data-tab="dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" id="tab-btn-journal" role="tab" aria-selected="false" aria-controls="panel-journal" data-tab="journal">
+          <i class="fa-solid fa-book-open"></i>
+          <span>Daily Journal</span>
+        </button>
+        <button class="nav-item" id="tab-btn-chat" role="tab" aria-selected="false" aria-controls="panel-chat" data-tab="chat">
+          <i class="fa-solid fa-comment-dots"></i>
+          <span>Aura Companion</span>
+        </button>
+        <button class="nav-item" id="tab-btn-coping" role="tab" aria-selected="false" aria-controls="panel-coping" data-tab="coping">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <span>Coping Hub</span>
+        </button>
+      </nav>
+
+      <!-- Student Profile Card in Sidebar -->
+      <div class="profile-card">
+        <div class="avatar-circle">
+          <i class="fa-solid fa-user-graduate"></i>
+        </div>
+        <div class="profile-info">
+          <span class="student-name" id="display-name">Aspirant</span>
+          <span class="exam-tag" id="display-exam">JEE / NEET Prep</span>
+        </div>
+        <button class="settings-gear" id="btn-settings-toggle" title="Settings"><i class="fa-solid fa-gear"></i></button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="app-main-content">
+      
+      <!-- Settings Panel Drawer -->
+      <section id="settings-panel" class="settings-drawer hidden" aria-hidden="true">
+        <div class="settings-header">
+          <h3><i class="fa-solid fa-sliders"></i> Personalize Aura</h3>
+          <button id="btn-settings-close" class="close-btn" title="Close Settings"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="settings-body">
+          <div class="form-group">
+            <label for="input-name">Your First Name</label>
+            <input type="text" id="input-name" placeholder="E.g., Dev">
+          </div>
+          <div class="form-group">
+            <label for="input-exam">Target Exam</label>
+            <select id="input-exam">
+              <option value="JEE">JEE (Engineering)</option>
+              <option value="NEET">NEET (Medical)</option>
+              <option value="UPSC">UPSC Civil Services</option>
+              <option value="Board Exams">10th / 12th Board Exams</option>
+              <option value="CAT / GATE">CAT / GATE / Graduate Exams</option>
+              <option value="General Study">General Academics</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="btn-save-settings">Save Preferences</button>
+          <hr class="settings-divider">
+          <button class="btn btn-danger" id="btn-clear-logs">Clear Mood History</button>
+        </div>
+      </section>
+
+      <!-- TAB: DASHBOARD -->
+      <section class="tab-panel" id="panel-dashboard" role="tabpanel" aria-labelledby="tab-btn-dashboard">
+        <div class="welcome-header">
+          <div class="welcome-text">
+            <h2>Welcome back, <span id="welcome-name">Aspirant</span>!</h2>
+            <p id="motivational-quote">"Your potential is not defined by the size of your syllabus, but by the strength of your spirit."</p>
+          </div>
+          <div class="current-date-badge">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="header-date">June 20, 2026</span>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Mood Stat Summary Card -->
+          <div class="card stat-card mood-summary">
+            <h3>Weekly Mood Summary</h3>
+            <div class="mood-avg-display">
+              <div class="mood-avg-emoji" id="avg-mood-emoji">😐</div>
+              <div class="mood-avg-labels">
+                <span class="mood-avg-val" id="avg-mood-text">Balanced</span>
+                <span class="mood-avg-subtitle">Average of past logs</span>
+              </div>
+            </div>
+            <div class="quick-status-bars">
+              <div class="status-bar-item">
+                <span>Calmness</span>
+                <div class="bar-track"><div class="bar-fill bg-success" id="bar-calm" style="width: 60%"></div></div>
+              </div>
+              <div class="status-bar-item">
+                <span>Study Focus</span>
+                <div class="bar-track"><div class="bar-fill bg-info" id="bar-focus" style="width: 50%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stress Level Card -->
+          <div class="card stat-card stress-gauge">
+            <h3>Active Stress Level</h3>
+            <div class="circular-progress-container">
+              <svg class="stress-circle" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" class="circle-bg"></circle>
+                <circle cx="50" cy="50" r="40" class="circle-fill" id="stress-progress-circle" style="stroke-dashoffset: 251;"></circle>
+              </svg>
+              <div class="stress-val-overlay">
+                <span class="stress-number" id="dashboard-stress-num">--</span>
+                <span class="stress-label" id="dashboard-stress-label">No logs yet</span>
+              </div>
+            </div>
+            <p class="stress-trend-text" id="stress-helper-text">Log a journal entry to analyze your current exam stress level.</p>
+          </div>
+
+          <!-- Mood Graph Card -->
+          <div class="card chart-card span-2">
+            <div class="card-header">
+              <h3>Stress & Mood Over Time</h3>
+              <span class="chart-legend"><i class="fa-solid fa-circle" style="color: var(--accent-indigo)"></i> Stress Level (1-10)</span>
+            </div>
+            <div class="chart-container" id="trend-chart-container">
+              <!-- Rendered via JS SVG -->
+              <svg id="trend-chart" width="100%" height="180" viewBox="0 0 600 180" preserveAspectRatio="none">
+                <!-- Placeholders or grid lines -->
+                <line x1="50" y1="20" x2="550" y2="20" stroke="rgba(255,255,255,0.05)" stroke-width="1"></line>
+                <line x1="50" y1="75" x2="550" y2="75" stroke="rgba(255,255,255,0.05)" stroke-width="1"></line>
+                <line x1="50" y1="130" x2="550" y2="130" stroke="rgba(255,255,255,0.05)" stroke-width="1"></line>
+                <text x="300" y="90" fill="rgba(255,255,255,0.2)" text-anchor="middle">Write a few journals to construct your mood roadmap</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Triggers Breakdown Card -->
+          <div class="card triggers-card">
+            <h3>Identified Stress Triggers</h3>
+            <div class="triggers-list-wrapper" id="triggers-list-container">
+              <div class="empty-list-placeholder">
+                <i class="fa-solid fa-tags"></i>
+                <p>No stress triggers logged yet. Journal your thoughts to find patterns.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active AI Recommendations -->
+          <div class="card recommendations-card">
+            <h3>Aura's Tailored Coping Tips</h3>
+            <div class="rec-list-wrapper" id="recommendations-container">
+              <div class="empty-list-placeholder">
+                <i class="fa-solid fa-feather-pointed"></i>
+                <p>Coping suggestions will appear here after journal analysis.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subject Stress & Timetable Planner Card -->
+          <div class="card timetable-card span-3">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-calendar-days"></i> Stress-Balanced Study Scheduler</h3>
+              <span class="chart-legend"><i class="fa-solid fa-circle" style="color: var(--accent-rose)"></i> High-stress subjects get longer rest cycles</span>
+            </div>
+            <div class="timetable-grid">
+              <!-- Left Column: Subject Stress Map -->
+              <div class="subject-stress-pane">
+                <h4>Subject Stress Map</h4>
+                <p class="subtitle" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:15px;">Adjust your mental stress load per subject:</p>
+                <div id="subject-sliders-container" class="sliders-list">
+                  <!-- Generated dynamically based on exam selection -->
+                </div>
+
+                <!-- Time Preferences for Customizable Timetable -->
+                <div class="timetable-preferences" style="margin-top:25px; border-top: 1px solid var(--border-color); padding-top:20px;">
+                  <h4 style="margin-bottom:5px;"><i class="fa-solid fa-clock-rotate-left"></i> Routine Preferences</h4>
+                  <p class="subtitle" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:15px;">Configure your study, busy, and rest bounds:</p>
+                  
+                  <div class="form-group-row" style="display:flex; gap:12px; margin-bottom:12px;">
+                    <div class="form-group" style="flex:1; margin-bottom:0;">
+                      <label for="time-sleep-start" style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted);">Sleep Time</label>
+                      <input type="time" id="time-sleep-start" value="22:00">
+                    </div>
+                    <div class="form-group" style="flex:1; margin-bottom:0;">
+                      <label for="time-sleep-end" style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted);">Wake Up</label>
+                      <input type="time" id="time-sleep-end" value="06:00">
+                    </div>
+                  </div>
+
+                  <!-- Busy Time Slots Dynamic Section -->
+                  <div class="busy-slots-section" style="margin-top:15px; margin-bottom:15px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                      <label style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Busy Slots</label>
+                      <button type="button" id="btn-add-busy" class="btn btn-sm" style="padding: 4px 10px; font-size:0.8rem; background:rgba(99,102,241,0.15); border:1px solid var(--accent-indigo); color:var(--text-main); cursor:pointer; border-radius:4px;"><i class="fa-solid fa-plus"></i> Add Slot</button>
+                    </div>
+                    
+                    <div id="busy-slots-container" style="display:flex; flex-direction:column; gap:8px;">
+                      <!-- Injected via JS -->
+                    </div>
+                  </div>
+
+                  <div class="form-group-row" style="display:flex; gap:12px; margin-bottom:0;">
+                    <div class="form-group" style="flex:1; margin-bottom:0;">
+                      <label for="time-lunch" style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted);">Lunch Time</label>
+                      <input type="time" id="time-lunch" value="13:00">
+                    </div>
+                    <div class="form-group" style="flex:1; margin-bottom:0;">
+                      <label for="time-dinner" style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted);">Dinner Time</label>
+                      <input type="time" id="time-dinner" value="20:00">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Right Column: Focus Timetable Display -->
+              <div class="timetable-pane">
+                <div class="timetable-pane-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                  <h4>Today's Focus Roadmap</h4>
+                  <button class="btn btn-sm btn-primary" id="btn-generate-timetable"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Timetable</button>
+                </div>
+                <div class="timetable-table-wrapper" id="timetable-display-container" aria-live="polite">
+                  <div class="empty-list-placeholder">
+                    <i class="fa-solid fa-timeline"></i>
+                    <p>Click Generate to build an adaptive, stress-balanced timetable for today.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: JOURNAL -->
+      <section class="tab-panel hidden" id="panel-journal" role="tabpanel" aria-labelledby="tab-btn-journal" aria-hidden="true">
+        <div class="section-intro">
+          <h2>Daily Journaling Oasis</h2>
+          <p>Unpack your thoughts, exam anxieties, or successes. Aura uses GenAI to find hidden stress triggers and provide calming coping support.</p>
+        </div>
+
+        <div class="journal-layout-grid">
+          <!-- Journal Form -->
+          <div class="card form-card">
+            <form id="form-journal">
+              <!-- Mood Selector -->
+              <div class="form-group mood-select-group">
+                <label>How is your head feeling right now?</label>
+                <div class="mood-grid" role="radiogroup" aria-label="Select Current Emotion">
+                  <button type="button" class="mood-btn" data-mood="radiant" role="radio" aria-checked="false" title="Radiant (Confident / Motivated)">
+                    <span class="emoji">🌟</span>
+                    <span class="label">Radiant</span>
+                  </button>
+                  <button type="button" class="mood-btn" data-mood="vibrant" role="radio" aria-checked="false" title="Vibrant (Positive / Energized)">
+                    <span class="emoji">☀️</span>
+                    <span class="label">Vibrant</span>
+                  </button>
+                  <button type="button" class="mood-btn active" data-mood="balanced" role="radio" aria-checked="true" title="Balanced (Focused / Neutral)">
+                    <span class="emoji">🍃</span>
+                    <span class="label">Balanced</span>
+                  </button>
+                  <button type="button" class="mood-btn" data-mood="overwhelmed" role="radio" aria-checked="false" title="Overwhelmed (Stressed / Anxious)">
+                    <span class="emoji">⛈️</span>
+                    <span class="label">Anxious</span>
+                  </button>
+                  <button type="button" class="mood-btn" data-mood="exhausted" role="radio" aria-checked="false" title="Exhausted (Burned out / Tired)">
+                    <span class="emoji">🔋</span>
+                    <span class="label">Exhausted</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Prompt suggestion -->
+              <div class="journal-prompt-suggestion">
+                <div class="prompt-header">
+                  <span><i class="fa-solid fa-lightbulb"></i> Stuck? Try this prompt:</span>
+                  <button type="button" id="btn-next-prompt" title="New Prompt"><i class="fa-solid fa-arrows-rotate"></i></button>
+                </div>
+                <p id="journal-prompt-text">What chapter or topic felt hardest today, and how did you handle it?</p>
+              </div>
+
+              <!-- Main Text Area -->
+              <div class="form-group">
+                <label for="journal-text" class="sr-only">Write your thoughts here...</label>
+                <textarea id="journal-text" placeholder="Write freely about your mock tests, syllabus goals, physical exhaustion, parent expectations, or study wins today..." required></textarea>
+                <div class="textarea-footer">
+                  <span id="char-counter">0 characters</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="btn-submit-journal">
+                <span class="btn-text">Submit to Aura Oasis</span>
+                <span class="spinner hidden"><i class="fa-solid fa-spinner fa-spin"></i> Analyzing...</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Interactive Results Slide Panel -->
+          <div class="card journal-results-card hidden" id="journal-results">
+            <div class="results-header">
+              <h3><i class="fa-solid fa-heart-pulse"></i> Aura's Analysis & Care Package</h3>
+              <button id="btn-close-results" class="close-btn" title="Dismiss"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="results-body">
+              <div class="stress-score-badge-area">
+                <span class="label">Stress Level</span>
+                <div class="results-stress-value" id="results-stress-num">0/10</div>
+                <div class="results-stress-status" id="results-stress-label">Calm</div>
+              </div>
+
+              <div class="results-section">
+                <h4>Sentiment Analysis</h4>
+                <p class="results-text" id="results-sentiment">Analyzing your words...</p>
+              </div>
+
+              <div class="results-section">
+                <h4>Stress Triggers Detected</h4>
+                <div class="results-triggers-flex" id="results-triggers">
+                  <!-- Badges inserted via JS -->
+                </div>
+              </div>
+
+              <div class="results-section">
+                <h4>Aura's Tailored Coping Steps</h4>
+                <ul class="results-list" id="results-recs">
+                  <!-- Items inserted via JS -->
+                </ul>
+              </div>
+
+              <button class="btn btn-success btn-block" id="btn-view-coping-hub">
+                <i class="fa-solid fa-circle-play"></i> Try Coping Exercise Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: AURA CHAT -->
+      <section class="tab-panel hidden" id="panel-chat" role="tabpanel" aria-labelledby="tab-btn-chat" aria-hidden="true">
+        <div class="chat-layout">
+          <!-- Chat Header -->
+          <div class="chat-header-bar">
+            <div class="chat-aura-avatar">
+              <i class="fa-solid fa-ghost"></i>
+              <span class="online-indicator"></span>
+            </div>
+            <div class="chat-title-info">
+              <h3>Aura</h3>
+              <p>Your Empathetic Exam Companion • Always Listening</p>
+            </div>
+            <button id="btn-clear-chat" class="clear-chat-btn" title="Clear Chat History"><i class="fa-solid fa-trash-can"></i> Clear</button>
+          </div>
+
+          <!-- Safety Helpline Overlay Box (Critical Distress Triggered) -->
+          <div class="distress-overlay hidden" id="safety-helpline-box">
+            <div class="distress-content">
+              <h4><i class="fa-solid fa-circle-exclamation"></i> We are here for you, Aspirant</h4>
+              <p>Exam pressure can feel absolutely crushing. It's completely okay to seek help. We noticed you might be feeling severely overwhelmed. Please consider reaching out to a professional counselor who can support you:</p>
+              <div class="helpline-grid">
+                <div class="helpline-item">
+                  <strong>Tele-MANAS (Govt of India)</strong>
+                  <span><i class="fa-solid fa-phone"></i> 14416 or 1800-891-4416 (24/7 Free)</span>
+                </div>
+                <div class="helpline-item">
+                  <strong>Vandrevala Foundation</strong>
+                  <span><i class="fa-solid fa-phone"></i> +91 9999 666 555 (24/7 Free)</span>
+                </div>
+                <div class="helpline-item">
+                  <strong>Sneha India Helpline</strong>
+                  <span><i class="fa-solid fa-phone"></i> +91 44 2464 0050 (24/7)</span>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btn-dismiss-safety">Close Banner</button>
+            </div>
+          </div>
+
+          <!-- Chat Window Message Body -->
+          <div class="chat-messages-container" id="chat-messages-box" aria-live="polite">
+            <!-- Aura welcome message -->
+            <div class="message-bubble aura-message">
+              <div class="msg-bubble-content">
+                Hello! I am Aura, your virtual wellness sanctuary. Exam prep has its share of stressful summits and deep valleys, but I'm here to walk beside you. You can talk to me about anything—your prep anxiety, mock exam stress, fatigue, or small milestones. How was your day?
+              </div>
+              <span class="message-time">Just now</span>
+            </div>
+          </div>
+
+          <!-- Chat Quick Suggestion Pills -->
+          <div class="chat-suggestion-container">
+            <button class="chat-pill" data-msg="I'm really worried about my mock test scores.">Mock Exam Fear 📝</button>
+            <button class="chat-pill" data-msg="I feel burned out and cannot open my books.">Burnout block 🔋</button>
+            <button class="chat-pill" data-msg="Help me calm down before studying.">Pre-study Calmer 🍃</button>
+            <button class="chat-pill" data-msg="My parents expect too much of me in JEE/NEET.">Parent Expectations 👨‍👩‍👦</button>
+          </div>
+
+          <!-- Chat Input Area -->
+          <form class="chat-input-bar" id="chat-form">
+            <input type="text" id="chat-input-text" placeholder="Type your feelings, syllabus blocks, or questions..." autocomplete="off" required>
+            <button type="submit" class="send-btn" id="chat-send-btn" title="Send Message">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB: COPING HUB -->
+      <section class="tab-panel hidden" id="panel-coping" role="tabpanel" aria-labelledby="tab-btn-coping" aria-hidden="true">
+        <div class="section-intro">
+          <h2>Adaptive Mindfulness & Coping Hub</h2>
+          <p>Real-time tools designed to calm exam anxiety, ground your focus, and deconstruct complex syllabus overwhelm.</p>
+        </div>
+
+        <div class="coping-grid">
+          <!-- 1. BREATHE SYNC -->
+          <div class="card coping-card breathe-sync-tool">
+            <div class="coping-header">
+              <h3><i class="fa-solid fa-circle-nodes"></i> Breathe-Sync</h3>
+              <p>Visual guidance to synchronize heart rate and dissolve focus anxiety.</p>
+            </div>
+            
+            <div class="breathe-visualizer-container">
+              <div class="breathing-circle-outer" id="breathing-circle">
+                <div class="breathing-circle-inner"></div>
+                <div class="breathing-text" id="breathing-status">Idle</div>
+              </div>
+            </div>
+
+            <div class="breathe-controls">
+              <div class="pacing-select-group">
+                <button class="pacing-btn active" data-pacing="4-4-4-4">Box Breathing (4-4-4-4) 🍃</button>
+                <button class="pacing-btn" data-pacing="4-7-8">Calming (4-7-8) 😴</button>
+                <button class="pacing-btn" data-pacing="5-2-5-2">Focus Reset (5-2-5-2) 🧠</button>
+              </div>
+              <button class="btn btn-primary btn-block" id="btn-toggle-breathing">Start Breathe-Sync</button>
+            </div>
+          </div>
+
+          <!-- 2. GUIDED MEDITATION GENERATOR -->
+          <div class="card coping-card meditation-tool">
+            <div class="coping-header">
+              <h3><i class="fa-solid fa-microphone-lines"></i> Custom Guided Meditation</h3>
+              <p>Aura will generate a short guided script tailored to your current stress triggers.</p>
+            </div>
+
+            <div class="meditation-viewer-box">
+              <div class="meditation-script-output" id="meditation-script-display" aria-live="polite">
+                Click "Generate Guided Script" to construct a customized calming meditation based on your active stress dashboard.
+              </div>
+            </div>
+
+            <button class="btn btn-indigo btn-block" id="btn-generate-meditation">
+              <span class="btn-text"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Guided Script</span>
+              <span class="spinner hidden"><i class="fa-solid fa-spinner fa-spin"></i> Constructing...</span>
+            </button>
+          </div>
+
+          <!-- 3. SYLLABUS MICRO-PLANNER -->
+          <div class="card coping-card syllabus-planner-tool span-2">
+            <div class="coping-header">
+              <h3><i class="fa-solid fa-list-check"></i> Study Overwhelm Triage (Syllabus Deconstructor)</h3>
+              <p>Staring at a massive chapter and feeling paralyzed? Input the details and let Aura break it down into 15-20 minute bite-sized goals to bypass cognitive block.</p>
+            </div>
+
+            <div class="syllabus-inputs-row">
+              <div class="form-group flex-1">
+                <label for="syllabus-subject">Subject</label>
+                <input type="text" id="syllabus-subject" placeholder="E.g., Physics, Organic Chem, History" required>
+              </div>
+              <div class="form-group flex-2">
+                <label for="syllabus-topic">Overwhelming Topic</label>
+                <input type="text" id="syllabus-topic" placeholder="E.g., Rotational Mechanics, Carbonyl Compounds, Trigonometric Integrals" required>
+              </div>
+              <div class="form-group align-end">
+                <button class="btn btn-success" id="btn-deconstruct-syllabus">
+                  <span class="btn-text">Deconstruct Topic</span>
+                  <span class="spinner hidden"><i class="fa-solid fa-spinner fa-spin"></i> Breaking it down...</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="checklist-display-area" id="deconstructed-checklist-container" aria-live="polite">
+              <div class="empty-list-placeholder">
+                <i class="fa-solid fa-brain-circuit"></i>
+                <p>Input a subject and topic above, then click Deconstruct to create an achievable mini-study checklist.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. MIND OASIS: RECREATION & STORIES -->
+          <div class="card coping-card mind-oasis-tool span-2" style="border-left-color: var(--accent-indigo); margin-top:20px;">
+            <div class="coping-header">
+              <h3><i class="fa-solid fa-feather-pointed"></i> Mind Oasis & Story Shelter</h3>
+              <p>Recreational resets to lift your spirits and curated motivational stories to renew your focus.</p>
+            </div>
+            
+            <div class="oasis-tabs" style="display:flex; gap:10px; margin-bottom:15px; border-bottom:1px solid var(--border-color); padding-bottom:10px;">
+              <button type="button" class="btn btn-sm" id="btn-oasis-activities" style="background:rgba(99,102,241,0.15); border:1px solid var(--accent-indigo); color:var(--text-main);">Uplifting Activities</button>
+              <button type="button" class="btn btn-sm" id="btn-oasis-stories" style="background:rgba(255,255,255,0.03); border:1px solid var(--border-color); color:var(--text-muted);">Motivational Stories</button>
+            </div>
+
+            <!-- Tab 1: Activities Pane -->
+            <div class="oasis-pane" id="pane-oasis-activities">
+              <div class="recreation-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:15px; margin-bottom:15px;">
+                <button type="button" class="rec-activity-btn" data-act="sensory" style="background:rgba(255,255,255,0.015); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:15px; text-align:left; cursor:pointer; color:inherit; display:flex; gap:12px; align-items:center; transition:all 0.2s;">
+                  <i class="fa-solid fa-eye" style="color:var(--accent-emerald); font-size:1.4rem;"></i>
+                  <div>
+                    <h5 style="margin-bottom:2px; font-weight:700;">5-4-3-2-1 Sensory Grounding</h5>
+                    <p style="font-size:0.75rem; color:var(--text-muted); margin:0;">Calm rapid anxiety by anchoring in your senses.</p>
+                  </div>
+                </button>
+                <button type="button" class="rec-activity-btn" data-act="stretch" style="background:rgba(255,255,255,0.015); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:15px; text-align:left; cursor:pointer; color:inherit; display:flex; gap:12px; align-items:center; transition:all 0.2s;">
+                  <i class="fa-solid fa-child-reaching" style="color:var(--accent-sky); font-size:1.4rem;"></i>
+                  <div>
+                    <h5 style="margin-bottom:2px; font-weight:700;">2-Min Somatic Neck Release</h5>
+                    <p style="font-size:0.75rem; color:var(--text-muted); margin:0;">Relax desk strain, neck, and shoulder muscle tension.</p>
+                  </div>
+                </button>
+                <button type="button" class="rec-activity-btn" data-act="audio" style="background:rgba(255,255,255,0.015); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:15px; text-align:left; cursor:pointer; color:inherit; display:flex; gap:12px; align-items:center; transition:all 0.2s;">
+                  <i class="fa-solid fa-music" style="color:var(--accent-purple); font-size:1.4rem;"></i>
+                  <div>
+                    <h5 style="margin-bottom:2px; font-weight:700;">Mind Soundscape Player</h5>
+                    <p style="font-size:0.75rem; color:var(--text-muted); margin:0;">Listen to 10 calming ambient relaxing soundscapes.</p>
+                  </div>
+                </button>
+                <button type="button" class="rec-activity-btn" data-act="gratitude" style="background:rgba(255,255,255,0.015); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:15px; text-align:left; cursor:pointer; color:inherit; display:flex; gap:12px; align-items:center; transition:all 0.2s;">
+                  <i class="fa-solid fa-heart" style="color:var(--accent-rose); font-size:1.4rem;"></i>
+                  <div>
+                    <h5 style="margin-bottom:2px; font-weight:700;">Gratitude Mind Anchor</h5>
+                    <p style="font-size:0.75rem; color:var(--text-muted); margin:0;">Focus on 3 minor daily positives to bypass stress biases.</p>
+                  </div>
+                </button>
+                <button type="button" class="rec-activity-btn" data-act="eyerest" style="background:rgba(255,255,255,0.015); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:15px; text-align:left; cursor:pointer; color:inherit; display:flex; gap:12px; align-items:center; transition:all 0.2s;">
+                  <i class="fa-solid fa-eye-slash" style="color:var(--accent-amber); font-size:1.4rem;"></i>
+                  <div>
+                    <h5 style="margin-bottom:2px; font-weight:700;">20-20-20 Eye Rest</h5>
+                    <p style="font-size:0.75rem; color:var(--text-muted); margin:0;">Prevent vision fatigue from prolonged screen study.</p>
+                  </div>
+                </button>
+                <button type="button" class="rec-activity-btn" data-act="braindump" style="background:rgba(255,255,255,0.015); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:15px; text-align:left; cursor:pointer; color:inherit; display:flex; gap:12px; align-items:center; transition:all 0.2s;">
+                  <i class="fa-solid fa-trash-arrow-up" style="color:var(--accent-rose); font-size:1.4rem;"></i>
+                  <div>
+                    <h5 style="margin-bottom:2px; font-weight:700;">3-Min Brain Dump</h5>
+                    <p style="font-size:0.75rem; color:var(--text-muted); margin:0;">De-clutter working memory by offloading thoughts.</p>
+                  </div>
+                </button>
+                <button type="button" class="rec-activity-btn" data-act="colorbreath" style="background:rgba(255,255,255,0.015); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:15px; text-align:left; cursor:pointer; color:inherit; display:flex; gap:12px; align-items:center; transition:all 0.2s;">
+                  <i class="fa-solid fa-palette" style="color:var(--accent-sky); font-size:1.4rem;"></i>
+                  <div>
+                    <h5 style="margin-bottom:2px; font-weight:700;">Color Breathing Reset</h5>
+                    <p style="font-size:0.75rem; color:var(--text-muted); margin:0;">Calm your focus using visual breathing colors.</p>
+                  </div>
+                </button>
+                <button type="button" class="rec-activity-btn" data-act="pmr" style="background:rgba(255,255,255,0.015); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:15px; text-align:left; cursor:pointer; color:inherit; display:flex; gap:12px; align-items:center; transition:all 0.2s;">
+                  <i class="fa-solid fa-dumbbell" style="color:var(--accent-emerald); font-size:1.4rem;"></i>
+                  <div>
+                    <h5 style="margin-bottom:2px; font-weight:700;">Progressive Relaxation</h5>
+                    <p style="font-size:0.75rem; color:var(--text-muted); margin:0;">Release deep muscle tension from exam posture.</p>
+                  </div>
+                </button>
+              </div>
+              <div class="oasis-activity-player hidden" id="oasis-activity-display" aria-live="polite" style="background:rgba(255,255,255,0.02); border:1px dashed rgba(99,102,241,0.25); border-radius:var(--radius-md); padding:20px; text-align:center;">
+                <!-- Instructions injected via JS -->
+              </div>
+            </div>
+
+            <!-- Tab 2: Stories Pane -->
+            <div class="oasis-pane hidden" id="pane-oasis-stories">
+              <div class="story-selector-row" style="margin-bottom:15px; display:flex; gap:15px; align-items:center;">
+                <label for="select-oasis-story" style="font-size:0.9rem; font-weight:600; white-space:nowrap; color:var(--text-muted);">Select an Inspiring Narrative:</label>
+                <select id="select-oasis-story" style="flex:1; background:rgba(0,0,0,0.2); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:6px 12px; color:inherit; outline:none;">
+                  <option value="bamboo">The Chinese Bamboo Tree (Persistence & Invisible Growth)</option>
+                  <option value="pot">The Cracked Pot (Self-Acceptance & Perceived Flaws)</option>
+                  <option value="willow">The Oak and the Willow (Resilience & Adaptability)</option>
+                  <option value="edison">Thomas Edison's 10,000 Lightbulbs (Reframing Mistakes)</option>
+                  <option value="starfish">The Starfish Thrower (Making a Difference)</option>
+                  <option value="wolves">The Two Wolves (Mindset & Inner Conflict)</option>
+                  <option value="bee">The Flight of the Bumblebee (Defying Limitations)</option>
+                  <option value="boulder">The Boulder and the Gold (Obstacles as Opportunities)</option>
+                  <option value="symphony">The Symphony of Silence (The Power of Quiet Focus)</option>
+                </select>
+              </div>
+              <div class="story-reader-box" style="background:rgba(255,255,255,0.015); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:22px; max-height:280px; overflow-y:auto; line-height:1.65;">
+                <div id="oasis-story-display" aria-live="polite">
+                  <!-- Stories loaded here dynamically -->
+                </div>
+              </div>
+
+              <!-- Dynamic TEDx Video Boosters Section -->
+              <div class="tedx-boosters-section" style="margin-top:25px; border-top:1px solid var(--border-color); padding-top:20px;">
+                <h4 style="margin-bottom:5px; color:var(--accent-rose);"><i class="fa-brands fa-youtube"></i> TEDx Motivational Boosters</h4>
+                <p class="subtitle" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:15px;">Short powerful talks to shift your focus and re-energize:</p>
+                <div class="video-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:15px;">
+                  
+                  <div class="video-card" style="background:rgba(255,255,255,0.015); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:16px; display:flex; flex-direction:column; justify-content:space-between; transition:border-color 0.2s;">
+                    <div>
+                      <h5 style="margin-bottom:4px; font-weight:700; color:var(--text-main);">Grit: Power of Passion & Perseverance</h5>
+                      <span style="font-size:0.75rem; color:var(--accent-sky); font-weight:600; display:block; margin-bottom:8px;">Angela Lee Duckworth</span>
+                      <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.4; margin-bottom:12px;">Why grit, not IQ, is the single greatest predictor of academic and life success.</p>
+                    </div>
+                    <a href="https://www.ted.com/talks/angela_lee_duckworth_grit_the_power_of_passion_and_perseverance" target="_blank" class="btn btn-sm btn-outline" style="text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; border-color:rgba(244,63,94,0.3); color:var(--accent-rose);"><i class="fa-brands fa-youtube"></i> Watch Video</a>
+                  </div>
+
+                  <div class="video-card" style="background:rgba(255,255,255,0.015); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:16px; display:flex; flex-direction:column; justify-content:space-between; transition:border-color 0.2s;">
+                    <div>
+                      <h5 style="margin-bottom:4px; font-weight:700; color:var(--text-main);">How to Make Stress Your Friend</h5>
+                      <span style="font-size:0.75rem; color:var(--accent-sky); font-weight:600; display:block; margin-bottom:8px;">Kelly McGonigal</span>
+                      <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.4; margin-bottom:12px;">Discover how reframing exam stress as helpful energy protects your health and focus.</p>
+                    </div>
+                    <a href="https://www.ted.com/talks/kelly_mcgonigal_how_to_make_stress_your_friend" target="_blank" class="btn btn-sm btn-outline" style="text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; border-color:rgba(244,63,94,0.3); color:var(--accent-rose);"><i class="fa-brands fa-youtube"></i> Watch Video</a>
+                  </div>
+
+                  <div class="video-card" style="background:rgba(255,255,255,0.015); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:16px; display:flex; flex-direction:column; justify-content:space-between; transition:border-color 0.2s;">
+                    <div>
+                      <h5 style="margin-bottom:4px; font-weight:700; color:var(--text-main);">Power of Believing You Can Improve</h5>
+                      <span style="font-size:0.75rem; color:var(--accent-sky); font-weight:600; display:block; margin-bottom:8px;">Carol Dweck</span>
+                      <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.4; margin-bottom:12px;">Angela Duckworth's research on Growth Mindset: the power of saying "not yet" when stuck.</p>
+                    </div>
+                    <a href="https://www.ted.com/talks/carol_dweck_the_power_of_believing_that_you_can_improve" target="_blank" class="btn btn-sm btn-outline" style="text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; border-color:rgba(244,63,94,0.3); color:var(--accent-rose);"><i class="fa-brands fa-youtube"></i> Watch Video</a>
+                  </div>
+
+                  <div class="video-card" style="background:rgba(255,255,255,0.015); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:16px; display:flex; flex-direction:column; justify-content:space-between; transition:border-color 0.2s;">
+                    <div>
+                      <h5 style="margin-bottom:4px; font-weight:700; color:var(--text-main);">Inside Mind of Master Procrastinator</h5>
+                      <span style="font-size:0.75rem; color:var(--accent-sky); font-weight:600; display:block; margin-bottom:8px;">Tim Urban</span>
+                      <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.4; margin-bottom:12px;">A hilarious, insightful talk on procrastination, self-discipline, and the panic monster.</p>
+                    </div>
+                    <a href="https://www.ted.com/talks/tim_urban_inside_the_mind_of_a_master_procrastinator" target="_blank" class="btn btn-sm btn-outline" style="text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; border-color:rgba(244,63,94,0.3); color:var(--accent-rose);"><i class="fa-brands fa-youtube"></i> Watch Video</a>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Audio elements for breathing cues -->
+  <audio id="audio-inhale" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto" volume="0.2"></audio>
+  <audio id="audio-exhale" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-84.wav" preload="auto" volume="0.2"></audio>
+  <audio id="audio-relax" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" preload="auto" volume="0.25"></audio>
+
+  <!-- Front-end scripts -->
+  <script src="breathing.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
